@@ -1,4 +1,6 @@
 import type { Product } from './product.js';
+import { Decimal } from 'decimal.js';
+import { Receipt } from './receipt.js';
 
 export class ShoppingCart {
   private readonly quantities: Map<string, number> = new Map();
@@ -20,5 +22,9 @@ export class ShoppingCart {
     }
 
     this.quantities.set(productId, currentQuantity - 1);
+  }
+
+  receipt(): Receipt {
+    return new Receipt([], new Decimal(0), new Decimal(0));
   }
 }

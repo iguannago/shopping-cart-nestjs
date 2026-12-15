@@ -29,7 +29,7 @@ describe('ShoppingCart', () => {
 
     expect(cart.quantityOf('cornflakes')).toBe(2);
   });
-  
+
   it('has zero units for a product that has not been added', () => {
     const cart = new ShoppingCart();
     expect(cart.quantityOf('cornflakes')).toBe(0);
@@ -42,11 +42,7 @@ describe('ShoppingCart', () => {
       'Cornflakes',
       new Decimal('2.50'),
     );
-    const product2 = new Product(
-      'milk',
-      'Milk',
-      new Decimal('1.50'),
-    );
+    const product2 = new Product('milk', 'Milk', new Decimal('1.50'));
 
     cart.add(product1);
     cart.add(product2);
@@ -102,11 +98,7 @@ describe('ShoppingCart', () => {
       'Cornflakes',
       new Decimal('2.50'),
     );
-    const product2 = new Product(
-      'milk',
-      'Milk',
-      new Decimal('1.50'),
-    );
+    const product2 = new Product('milk', 'Milk', new Decimal('1.50'));
 
     cart.add(product1);
     cart.add(product2);
@@ -114,5 +106,15 @@ describe('ShoppingCart', () => {
 
     expect(cart.quantityOf('cornflakes')).toBe(0);
     expect(cart.quantityOf('milk')).toBe(1);
+  });
+
+  it('returns an empty receipt with zero totals', () => {
+    const cart = new ShoppingCart();
+    const receipt = cart.receipt();
+
+    expect(receipt.lines).toEqual([]);
+    expect(receipt.subtotal.equals(new Decimal('0'))).toBe(true);
+    expect(receipt.discount.equals(new Decimal('0'))).toBe(true);
+    expect(receipt.total.equals(new Decimal('0'))).toBe(true);
   });
 });
